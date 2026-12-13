@@ -1479,6 +1479,28 @@
     "filePath": "src/coding_exercises/linked_lists/FAQs/medium/is_palindrome_sll.cpp"
   },
   {
+    "id": "count_primes",
+    "title": "Count Primes",
+    "topic": "Math",
+    "subcategory": "Medium",
+    "category": "Math — Medium",
+    "difficulty": "Medium",
+    "description": "Count Primes\n\nGiven an integer n, return the number of prime numbers that are strictly\nless than n.\n\n📌 Example 1\nInput:  n = 10\nOutput: 4\nExplanation: The primes less than 10 are 2, 3, 5, 7.\n\n📌 Example 2\nInput:  n = 20\nOutput: 8\nExplanation: The primes less than 20 are 2, 3, 5, 7, 11, 13, 17, 19.\n\n📌 Example 3\nInput:  n = 2\nOutput: 0\nExplanation: There are no primes less than 2.",
+    "approaches": [
+      {
+        "name": "Brute Force Approach",
+        "time": "O(N²) -- up to i - 2 divisor checks for each i < n.",
+        "space": "O(1) -- only a counter."
+      }
+    ],
+    "complexity": {
+      "time": "O(N²) -- up to i - 2 divisor checks for each i < n.",
+      "space": "O(1) -- only a counter."
+    },
+    "code": "#include <iostream>\n\nusing namespace std;\n\nclass Solution {\n  public:\n    /* Brute Force Approach:\n       Check every number from 2 to n - 1 for primality by trying every\n       possible divisor from 2 up to the number itself. */\n    int countPrimes(int n) {\n        int primeCount = 0;\n        for (int i = 2; i < n; i++) {\n            if (isPrime(i)) {\n                primeCount++;\n            }\n        }\n        return primeCount;\n    }\n\n    /*\n    Complexity Analysis\n\n    Time Complexity: O(N²) -- up to i - 2 divisor checks for each i < n.\n    Space Complexity: O(1) -- only a counter.\n    */\n\n  private:\n    /* A number is prime if no value in [2, num - 1] divides it. */\n    bool isPrime(int num) {\n        for (int i = 2; i < num; i++) {\n            if (num % i == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n};\n\nint main() {\n    Solution solution;\n\n    /* Example 1 */\n    int n1 = 10;\n    cout << \"Input: n = \" << n1 << \" -> Prime Count: \" << solution.countPrimes(n1) << endl;\n\n    /* Example 2 */\n    int n2 = 20;\n    cout << \"Input: n = \" << n2 << \" -> Prime Count: \" << solution.countPrimes(n2) << endl;\n\n    /* Example 3 */\n    int n3 = 2;\n    cout << \"Input: n = \" << n3 << \" -> Prime Count: \" << solution.countPrimes(n3) << endl;\n\n    return 0;\n}\n",
+    "filePath": "src/coding_exercises/math/medium/count_primes.cpp"
+  },
+  {
     "id": "character_count",
     "title": "Character Count",
     "topic": "Misc",
